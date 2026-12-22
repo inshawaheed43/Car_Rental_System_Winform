@@ -24,13 +24,13 @@ namespace CarRentalSystem
                 {
                     isValid = false;
 
-                    errMessage += ("Please enter the missing data\n\r");
+                    errMessage += "Please enter the missing data\n\r";
                 }
 
                 if (dateRent > dateReturn)
                 {
                     isValid = false;
-                    errMessage += ("Illegal date selection!\n\r");
+                    errMessage += "Illegal date selection!\n\r";
                 }
 
                 if (isValid)
@@ -41,6 +41,10 @@ namespace CarRentalSystem
                   $"Car Type: {carType}\n\r" +
                   $"Car Cost: {cost}\n\r" +
                   $"THANK YOU FOR RENTING OUT!");
+                }
+                else
+                {
+                    MessageBox.Show(errMessage);
                 }
 
             }
