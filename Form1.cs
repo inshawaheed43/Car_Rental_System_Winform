@@ -9,17 +9,51 @@ namespace CarRentalSystem
 
         private void btnSubmit(object sender, EventArgs e)
         {
+            try
+            {
+                string customerName = tbxCustomerName.Text;
+                var dateRent = dtRented.Value;
+                var dateReturn = dtReturned.Value;
+                var carType = cmbxCar.SelectedItem.ToString();
+                double cost = Convert.ToDouble(tbxCost.Text);
+                var isValid = true;
+                var errMessage = "";
 
-            string customerName = tbxCustomerName.Text;
-            string dateRent = dtRented.Value.ToString();
-            string dateReturn = dtReturned.Value.ToString();
-            var carType = cmbxCar.SelectedItem.ToString();
 
-            MessageBox.Show($"Customer Name: {customerName}\n\r" +
-                $"Date Rented: {dateRent}\n\r" +
-                $"Date Returned: {dateReturn}\n\r" +
-                $"Car Type: {carType}\n\r" +
-                $"THANK YOU FOR RENTING OUT!");
+                if (string.IsNullOrWhiteSpace(customerName) || string.IsNullOrWhiteSpace(carType))
+                {
+                    isValid = false;
+
+                    errMessage += ("Please enter the missing data\n\r");
+                }
+
+                if (dateRent > dateReturn)
+                {
+                    isValid = false;
+                    errMessage += ("Illegal date selection!\n\r");
+                }
+
+                if (isValid)
+                {
+                    MessageBox.Show($"Customer Name: {customerName}\n\r" +
+                  $"Date Rented: {dateRent}\n\r" +
+                  $"Date Returned: {dateReturn}\n\r" +
+                  $"Car Type: {carType}\n\r" +
+                  $"Car Cost: {cost}\n\r" +
+                  $"THANK YOU FOR RENTING OUT!");
+                }
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+                //throw; 
+            }
+           
+
+
+
+          
 
             
 

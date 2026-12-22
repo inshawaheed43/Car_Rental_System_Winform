@@ -41,6 +41,8 @@
             label6 = new Label();
             tbxDeliveryAddress = new TextBox();
             btnPickLocation = new Button();
+            tbxCost = new TextBox();
+            label7 = new Label();
             SuspendLayout();
             // 
             // label1
@@ -134,7 +136,7 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(15, 267);
+            label6.Location = new Point(12, 395);
             label6.Name = "label6";
             label6.Size = new Size(152, 25);
             label6.TabIndex = 14;
@@ -142,7 +144,7 @@
             // 
             // tbxDeliveryAddress
             // 
-            tbxDeliveryAddress.Location = new Point(15, 295);
+            tbxDeliveryAddress.Location = new Point(12, 423);
             tbxDeliveryAddress.Name = "tbxDeliveryAddress";
             tbxDeliveryAddress.ReadOnly = true;
             tbxDeliveryAddress.Size = new Size(217, 31);
@@ -150,19 +152,37 @@
             // 
             // btnPickLocation
             // 
-            btnPickLocation.Location = new Point(15, 341);
+            btnPickLocation.Location = new Point(12, 469);
             btnPickLocation.Name = "btnPickLocation";
             btnPickLocation.Size = new Size(165, 34);
             btnPickLocation.TabIndex = 16;
             btnPickLocation.Text = "Pick from Map";
             btnPickLocation.UseVisualStyleBackColor = true;
             // 
+            // tbxCost
+            // 
+            tbxCost.Location = new Point(238, 90);
+            tbxCost.Name = "tbxCost";
+            tbxCost.Size = new Size(217, 31);
+            tbxCost.TabIndex = 17;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(238, 62);
+            label7.Name = "label7";
+            label7.Size = new Size(48, 25);
+            label7.TabIndex = 18;
+            label7.Text = "Cost";
+            // 
             // Form1
             // 
             AllowDrop = true;
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(487, 393);
+            ClientSize = new Size(487, 520);
+            Controls.Add(label7);
+            Controls.Add(tbxCost);
             Controls.Add(btnPickLocation);
             Controls.Add(tbxDeliveryAddress);
             Controls.Add(label6);
@@ -198,5 +218,7 @@
         private Label label6;
         private TextBox tbxDeliveryAddress;
         private Button btnPickLocation;
+        private TextBox tbxCost;
+        private Label label7;
     }
 }
